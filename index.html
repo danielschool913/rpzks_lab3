@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>GPS Emulator Visualization</title>
+    <script src="https://cdn.plot.ly/plotly-3.4.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/numeric/1.2.6/numeric.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #fff; }
+        h1 { font-size: 24px; margin-bottom: 10px; }
+        #plot { width: 100%; height: 600px; }
+        #controls { margin-top: 16px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+        label { font-size: 14px; }
+        input[type="number"] { width: 75px; padding: 4px; margin-left: 4px; }
+        button { padding: 6px 16px; cursor: pointer; }
+        #status { font-size: 13px; color: gray; }
+    </style>
+</head>
+<body>
+    <h1>GPS Emulator Visualization</h1>
+    <div id="plot"></div>
+    <div id="controls">
+        <label>Zone size (km): <input type="number" id="zoneSize" value="200"></label>
+        <label>Msg frequency: <input type="number" id="msgFreq" value="1"></label>
+        <label>Satellite speed (km/h): <input type="number" id="satSpeed" value="100"></label>
+        <label>Object speed (km/h): <input type="number" id="objSpeed" value="10"></label>
+        <button onclick="updateConfig()">Apply Config</button>
+        <span id="status"></span>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
